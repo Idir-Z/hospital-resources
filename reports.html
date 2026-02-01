@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Hospital Resource Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Report Center</h2>
+    <p>Select a report type to generate:</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+        <a href="/reports?type=summary" class="btn {% if report_type == 'summary' %}btn-primary{% else %}btn-secondary{% endif %}">
+            📊 Summary Report
+        </a>
+        <a href="/reports?type=admissions" class="btn {% if report_type == 'admissions' %}btn-primary{% else %}btn-secondary{% endif %}">
+            👥 Admissions Report
+        </a>
+        <a href="/reports?type=doctors" class="btn {% if report_type == 'doctors' %}btn-primary{% else %}btn-secondary{% endif %}">
+            👨‍⚕️ Doctor Workload
+        </a>
+        <a href="/reports?type=departments" class="btn {% if report_type == 'departments' %}btn-primary{% else %}btn-secondary{% endif %}">
+            🏥 Department Utilization
+        </a>
+        <a href="/reports?type=equipment" class="btn {% if report_type == 'equipment' %}btn-primary{% else %}btn-secondary{% endif %}">
+            🔧 Equipment Usage
+        </a>
+    </div>
+</div>
+
+{% if report_type == 'summary' %}
+<div class="card">
+    <h2>Summary Report</h2>
+    
+    <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Hospital Statistics</h3>
+    <div class="stats-grid">
+        <div class="stat-card info">
+            <div class="stat-label">Total Patients</div>
+            <div class="stat-number">{{ data.stats.total_patients }}</div>
+        </div>
+        <div class="stat-card success">
+            <div class="stat-label">Assigned Patients</div>
+            <div class="stat-number">{{ data.stats.assigned_patients }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Available Doctors</div>
+            <div class="stat-number">{{ data.stats.available_doctors }}</div>
+        </div>
+        <div class="stat-card warning">
+            <div class="stat-label">Active Alerts</div>
+            <div class="stat-number">{{ data.stats.total_alerts }}</div>
+        </div>
+    </div>
+    
+    {% if data.alerts %}
+    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Recent Alerts</h3>
+    {% for alert in data.alerts[:10] %}
+    <div class="alert alert-{{ 'critical' if alert.severity == 'Critical' else 'high' }}">
+        <strong>{{ alert.type }}</strong>: {{ alert.message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+
+{% elif report_type == 'admissions' %}
+<div class="card">
+    <h2>Admissions Report</h2>
+    <p>Total admissions: <strong>{{ data|length }}</strong></p>
+    
+    <table style="margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Admission Time</th>
+                <th>Emergency Type</th>
+                <th>Level</th>
+                <th>Assigned Doctor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in data %}
+            <tr>
+                <td>{{ patient.id }}</td>
+                <td><strong>{{ patient.name }}</strong></td>
+                <td>{{ patient.age }}</td>
+                <td>{{ patient.admission_time[:19] if patient.admission_time != 'N/A' else 'N/A' }}</td>
+                <td><span class="badge badge-warning">{{ patient.emergency_type }}</span></td>
+                <td>
+                    {% if patient.emergency_level >= 4 %}
+                        <span class="badge badge-danger">{{ patient.emergency_level }}</span>
+                    {% elif patient.emergency_level == 3 %}
+                        <span class="badge badge-warning">{{ patient.emergency_level }}</span>
+                    {% else %}
+                        <span class="badge badge-info">{{ patient.emergency_level }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ patient.assigned_doctor }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% elif report_type == 'doctors' %}
+<div class="card">
+    <h2>Doctor Workload Report</h2>
+    <p>Total doctors: <strong>{{ data|length }}</strong></p>
+    
+    <table style="margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Experience</th>
+                <th>Level</th>
+                <th>Current Patients</th>
+                <th>Max Capacity</th>
+                <th>Utilization</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in data %}
+            <tr>
+                <td><strong>{{ doctor.name }}</strong></td>
+                <td><span class="badge badge-info">{{ doctor.specialization }}</span></td>
+                <td>{{ doctor.experience_years }} years</td>
+                <td>
+                    {% if doctor.is_senior %}
+                        <span class="badge badge-success">Senior</span>
+                    {% else %}
+                        <span class="badge badge-info">Junior</span>
+                    {% endif %}
+                </td>
+                <td>{{ doctor.current_patients }}</td>
+                <td>{{ doctor.max_patients }}</td>
+                <td>
+                    {{ doctor.utilization }}
+                    {% set util_val = doctor.utilization.replace('%', '')|float %}
+                    {% if util_val >= 100 %}
+                        <span class="badge badge-danger">Overloaded</span>
+                    {% elif util_val >= 75 %}
+                        <span class="badge badge-warning">High</span>
+                    {% elif util_val >= 50 %}
+                        <span class="badge badge-info">Medium</span>
+                    {% else %}
+                        <span class="badge badge-success">Low</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% elif report_type == 'departments' %}
+<div class="card">
+    <h2>Department Utilization Report</h2>
+    <p>Total departments: <strong>{{ data|length }}</strong></p>
+    
+    <table style="margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Current Load</th>
+                <th>Max Capacity</th>
+                <th>Utilization</th>
+                <th>Available Beds</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dept in data %}
+            <tr>
+                <td><strong>{{ dept.name }}</strong></td>
+                <td>{{ dept.current_load }}</td>
+                <td>{{ dept.max_capacity }}</td>
+                <td>
+                    {{ dept.utilization }}
+                    {% set util_val = dept.utilization.replace('%', '')|float %}
+                    {% if util_val >= 100 %}
+                        <span class="badge badge-danger">Critical</span>
+                    {% elif util_val >= 80 %}
+                        <span class="badge badge-warning">High</span>
+                    {% elif util_val >= 60 %}
+                        <span class="badge badge-info">Medium</span>
+                    {% else %}
+                        <span class="badge badge-success">Low</span>
+                    {% endif %}
+                </td>
+                <td>{{ dept.available_beds }}</td>
+                <td>
+                    {% if dept.is_overloaded %}
+                        <span class="badge badge-danger">⚠️ Overloaded</span>
+                    {% else %}
+                        <span class="badge badge-success">✓ Normal</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% elif report_type == 'equipment' %}
+<div class="card">
+    <h2>Equipment Usage Report</h2>
+    <p>Total equipment items: <strong>{{ data|length }}</strong></p>
+    
+    <table style="margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th>Equipment Name</th>
+                <th>Type</th>
+                <th>Total Units</th>
+                <th>In Use</th>
+                <th>Available</th>
+                <th>Utilization</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for equip in data %}
+            <tr>
+                <td><strong>{{ equip.name }}</strong></td>
+                <td><span class="badge badge-info">{{ equip.type }}</span></td>
+                <td>{{ equip.total }}</td>
+                <td>{{ equip.in_use }}</td>
+                <td>{{ equip.available }}</td>
+                <td>
+                    {{ equip.utilization }}
+                    {% set util_val = equip.utilization.replace('%', '')|float %}
+                    {% if util_val == 100 %}
+                        <span class="badge badge-danger">Full</span>
+                    {% elif util_val >= 75 %}
+                        <span class="badge badge-warning">High</span>
+                    {% elif util_val >= 50 %}
+                        <span class="badge badge-info">Medium</span>
+                    {% else %}
+                        <span class="badge badge-success">Low</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,1502 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.hospital-management.org/ontologies/2026/hospital-resource-management"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.hospital-management.org/ontologies/2026/hospital-resource-management">
+    <Prefix name="" IRI="http://www.hospital-management.org/ontologies/2026/hospital-resource-management/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="swrl" IRI="http://www.w3.org/2003/11/swrl#"/>
+    <Prefix name="swrla" IRI="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"/>
+    <Prefix name="swrlb" IRI="http://www.w3.org/2003/11/swrlb#"/>
+    
+    <!-- ============================== -->
+    <!-- CLASS DECLARATIONS -->
+    <!-- ============================== -->
+    
+    <!-- Doctor Classes -->
+    <Declaration>
+        <Class IRI="#Doctor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AvailableDoctor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CompatibleDoctor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ProperlyEquippedDoctor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#EligibleDoctor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#OverworkedDoctor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SeniorDoctor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#JuniorDoctor"/>
+    </Declaration>
+    
+    <!-- Specializations -->
+    <Declaration>
+        <Class IRI="#Cardiologist"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Neurologist"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Surgeon"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#GeneralPractitioner"/>
+    </Declaration>
+    
+    <!-- Emergency Classes -->
+    <Declaration>
+        <Class IRI="#Emergency"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CriticalEmergency"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#HighEmergency"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ModerateEmergency"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#LowEmergency"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MinorEmergency"/>
+    </Declaration>
+    
+    <!-- Emergency Types -->
+    <Declaration>
+        <Class IRI="#CardiacEmergency"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#NeurologicalEmergency"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SurgicalEmergency"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#GeneralEmergency"/>
+    </Declaration>
+    
+    <!-- Patient Classes -->
+    <Declaration>
+        <Class IRI="#Patient"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AdmittedPatient"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AssignedPatient"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#UnassignedPatient"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DischargedPatient"/>
+    </Declaration>
+    
+    <!-- Department Classes -->
+    <Declaration>
+        <Class IRI="#Department"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#EmergencyDepartment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CardiologyDepartment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#NeurologyDepartment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SurgeryDepartment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ICU"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#OverloadedDepartment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SafeDepartment"/>
+    </Declaration>
+    
+    <!-- Medical Equipment Classes -->
+    <Declaration>
+        <Class IRI="#MedicalEquipment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ECG"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MRI"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Defibrillator"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Ventilator"/>
+    </Declaration>
+    
+    <!-- Resource Classes -->
+    <Declaration>
+        <Class IRI="#Room"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ICURoom"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PrivateRoom"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SharedRoom"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#OperatingRoom"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AvailableRoom"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#OccupiedRoom"/>
+    </Declaration>
+    
+    <!-- Shift Classes -->
+    <Declaration>
+        <Class IRI="#Shift"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DayShift"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#NightShift"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#OnCallShift"/>
+    </Declaration>
+    
+    <!-- Alert Classes -->
+    <Declaration>
+        <Class IRI="#Alert"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DoctorOverloadAlert"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DepartmentOverloadAlert"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#EquipmentShortageAlert"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RoomShortageAlert"/>
+    </Declaration>
+    
+    <!-- ============================== -->
+    <!-- OBJECT PROPERTY DECLARATIONS -->
+    <!-- ============================== -->
+    
+    <Declaration>
+        <ObjectProperty IRI="#assignedTo"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasEmergency"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSpecialization"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#worksIn"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#requiresEquipment"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasEquipment"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#usesEquipment"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#assignedToRoom"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasRoom"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasShift"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#belongsToDepartment"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#treatedBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#requiresSpecialist"/>
+    </Declaration>
+    
+    <!-- ============================== -->
+    <!-- DATA PROPERTY DECLARATIONS -->
+    <!-- ============================== -->
+    
+    <!-- Doctor Properties -->
+    <Declaration>
+        <DataProperty IRI="#doctorID"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#doctorName"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#isAvailable"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#currentPatients"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#maxPatients"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#experienceYears"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#currentShiftType"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#isOnDuty"/>
+    </Declaration>
+    
+    <!-- Patient Properties -->
+    <Declaration>
+        <DataProperty IRI="#patientID"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#patientName"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#age"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#admissionTime"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#isAssigned"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#triagePriority"/>
+    </Declaration>
+    
+    <!-- Emergency Properties -->
+    <Declaration>
+        <DataProperty IRI="#emergencyLevel"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#emergencyType"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#emergencyDescription"/>
+    </Declaration>
+    
+    <!-- Department Properties -->
+    <Declaration>
+        <DataProperty IRI="#departmentName"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#currentPatientLoad"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#maxCapacity"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#availableBeds"/>
+    </Declaration>
+    
+    <!-- Equipment Properties -->
+    <Declaration>
+        <DataProperty IRI="#equipmentName"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#numberAvailable"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#totalNumber"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#isOperational"/>
+    </Declaration>
+    
+    <!-- Room Properties -->
+    <Declaration>
+        <DataProperty IRI="#roomNumber"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#isOccupied"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#bedCapacity"/>
+    </Declaration>
+    
+    <!-- Alert Properties -->
+    <Declaration>
+        <DataProperty IRI="#alertMessage"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#alertTimestamp"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#alertSeverity"/>
+    </Declaration>
+    
+    <!-- ============================== -->
+    <!-- CLASS HIERARCHIES -->
+    <!-- ============================== -->
+    
+    <!-- Doctor Hierarchies -->
+    <SubClassOf>
+        <Class IRI="#AvailableDoctor"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CompatibleDoctor"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ProperlyEquippedDoctor"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#EligibleDoctor"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OverworkedDoctor"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SeniorDoctor"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#JuniorDoctor"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Cardiologist"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Neurologist"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Surgeon"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#GeneralPractitioner"/>
+        <Class IRI="#Doctor"/>
+    </SubClassOf>
+    
+    <!-- Emergency Hierarchies -->
+    <SubClassOf>
+        <Class IRI="#CriticalEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#HighEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ModerateEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#LowEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MinorEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CardiacEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NeurologicalEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SurgicalEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#GeneralEmergency"/>
+        <Class IRI="#Emergency"/>
+    </SubClassOf>
+    
+    <!-- Patient Hierarchies -->
+    <SubClassOf>
+        <Class IRI="#AdmittedPatient"/>
+        <Class IRI="#Patient"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AssignedPatient"/>
+        <Class IRI="#Patient"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#UnassignedPatient"/>
+        <Class IRI="#Patient"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#DischargedPatient"/>
+        <Class IRI="#Patient"/>
+    </SubClassOf>
+    
+    <!-- Department Hierarchies -->
+    <SubClassOf>
+        <Class IRI="#EmergencyDepartment"/>
+        <Class IRI="#Department"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CardiologyDepartment"/>
+        <Class IRI="#Department"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NeurologyDepartment"/>
+        <Class IRI="#Department"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SurgeryDepartment"/>
+        <Class IRI="#Department"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ICU"/>
+        <Class IRI="#Department"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OverloadedDepartment"/>
+        <Class IRI="#Department"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SafeDepartment"/>
+        <Class IRI="#Department"/>
+    </SubClassOf>
+    
+    <!-- Equipment Hierarchies -->
+    <SubClassOf>
+        <Class IRI="#ECG"/>
+        <Class IRI="#MedicalEquipment"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MRI"/>
+        <Class IRI="#MedicalEquipment"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Defibrillator"/>
+        <Class IRI="#MedicalEquipment"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Ventilator"/>
+        <Class IRI="#MedicalEquipment"/>
+    </SubClassOf>
+    
+    <!-- Room Hierarchies -->
+    <SubClassOf>
+        <Class IRI="#ICURoom"/>
+        <Class IRI="#Room"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PrivateRoom"/>
+        <Class IRI="#Room"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SharedRoom"/>
+        <Class IRI="#Room"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OperatingRoom"/>
+        <Class IRI="#Room"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AvailableRoom"/>
+        <Class IRI="#Room"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OccupiedRoom"/>
+        <Class IRI="#Room"/>
+    </SubClassOf>
+    
+    <!-- Shift Hierarchies -->
+    <SubClassOf>
+        <Class IRI="#DayShift"/>
+        <Class IRI="#Shift"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NightShift"/>
+        <Class IRI="#Shift"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OnCallShift"/>
+        <Class IRI="#Shift"/>
+    </SubClassOf>
+    
+    <!-- Alert Hierarchies -->
+    <SubClassOf>
+        <Class IRI="#DoctorOverloadAlert"/>
+        <Class IRI="#Alert"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#DepartmentOverloadAlert"/>
+        <Class IRI="#Alert"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#EquipmentShortageAlert"/>
+        <Class IRI="#Alert"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#RoomShortageAlert"/>
+        <Class IRI="#Alert"/>
+    </SubClassOf>
+    
+    <!-- ============================== -->
+    <!-- EQUIVALENT CLASSES -->
+    <!-- ============================== -->
+    
+    <!-- EligibleDoctor: Available + Compatible + Properly Equipped + Not Overworked -->
+    <EquivalentClasses>
+        <Class IRI="#EligibleDoctor"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#AvailableDoctor"/>
+            <Class IRI="#CompatibleDoctor"/>
+            <Class IRI="#ProperlyEquippedDoctor"/>
+            <ObjectComplementOf>
+                <Class IRI="#OverworkedDoctor"/>
+            </ObjectComplementOf>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    
+    <!-- SafeDepartment: Not Overloaded -->
+    <EquivalentClasses>
+        <Class IRI="#SafeDepartment"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Department"/>
+            <ObjectComplementOf>
+                <Class IRI="#OverloadedDepartment"/>
+            </ObjectComplementOf>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    
+    <!-- Senior Doctor: Experience >= 10 years -->
+    <EquivalentClasses>
+        <Class IRI="#SeniorDoctor"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Doctor"/>
+            <DataHasValue>
+                <DataProperty IRI="#experienceYears"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">10</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    
+    <!-- ============================== -->
+    <!-- SWRL RULES -->
+    <!-- ============================== -->
+    
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <Literal>Enhanced SWRL Rules for Hospital Resource Management System</Literal>
+    </Annotation>
+    
+    <!-- Rule 1: Classify Doctor as Available if isAvailable = true and isOnDuty = true -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Mark doctor as available if they are on duty and available</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R1_AvailableDoctor</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Doctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#isAvailable"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+            </DataPropertyAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#isOnDuty"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+            </DataPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#AvailableDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 2: Emergency Level Classification - Critical (5) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Classify emergency as Critical if level = 5</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R2_CriticalEmergency</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Emergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#emergencyLevel"/>
+                <Variable IRI="urn:swrl:var#e"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">5</Literal>
+            </DataPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#CriticalEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 3: Emergency Level Classification - High (4) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Classify emergency as High if level = 4</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R3_HighEmergency</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Emergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#emergencyLevel"/>
+                <Variable IRI="urn:swrl:var#e"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal>
+            </DataPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#HighEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 4: Emergency Level Classification - Moderate (3) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Classify emergency as Moderate if level = 3</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R4_ModerateEmergency</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Emergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#emergencyLevel"/>
+                <Variable IRI="urn:swrl:var#e"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+            </DataPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#ModerateEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 5: Emergency Level Classification - Low (2) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Classify emergency as Low if level = 2</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R5_LowEmergency</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Emergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#emergencyLevel"/>
+                <Variable IRI="urn:swrl:var#e"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+            </DataPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#LowEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 6: Emergency Level Classification - Minor (1) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Classify emergency as Minor if level = 1</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R6_MinorEmergency</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Emergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#emergencyLevel"/>
+                <Variable IRI="urn:swrl:var#e"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+            </DataPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#MinorEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 7: Doctor Specialization Compatibility - Cardiologist for Cardiac Emergency -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Cardiologist is compatible with Cardiac Emergency</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R7_CardiologistCompatibility</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Cardiologist"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEmergency"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#CardiacEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#CompatibleDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 8: Doctor Specialization Compatibility - Neurologist for Neurological Emergency -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Neurologist is compatible with Neurological Emergency</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R8_NeurologistCompatibility</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Neurologist"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEmergency"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#NeurologicalEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#CompatibleDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 9: Doctor Specialization Compatibility - Surgeon for Surgical Emergency -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Surgeon is compatible with Surgical Emergency</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R9_SurgeonCompatibility</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Surgeon"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEmergency"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#SurgicalEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#CompatibleDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 10: Equipment Availability Check for Cardiac Emergency (ECG + Defibrillator) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Doctor is properly equipped for cardiac emergency if department has ECG</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R10_CardiacEquipmentCheck</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Doctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#worksIn"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+            </ObjectPropertyAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEquipment"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+                <Variable IRI="urn:swrl:var#eq"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#ECG"/>
+                <Variable IRI="urn:swrl:var#eq"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEmergency"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#CardiacEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#ProperlyEquippedDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 11: Equipment Availability Check for Neurological Emergency (MRI) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Doctor is properly equipped for neurological emergency if department has MRI</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R11_NeurologicalEquipmentCheck</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Doctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#worksIn"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+            </ObjectPropertyAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEquipment"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+                <Variable IRI="urn:swrl:var#eq"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#MRI"/>
+                <Variable IRI="urn:swrl:var#eq"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEmergency"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#NeurologicalEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#ProperlyEquippedDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 12: Equipment Availability Check for Surgical Emergency (Ventilator) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Doctor is properly equipped for surgical emergency if department has Ventilator</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R12_SurgicalEquipmentCheck</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Doctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#worksIn"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+            </ObjectPropertyAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEquipment"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+                <Variable IRI="urn:swrl:var#eq"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#Ventilator"/>
+                <Variable IRI="urn:swrl:var#eq"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEmergency"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#SurgicalEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#ProperlyEquippedDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 13: Overworked Doctor Detection -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Doctor is overworked if current patients exceeds max capacity</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R13_OverworkedDoctor</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Doctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#currentPatients"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Variable IRI="urn:swrl:var#current"/>
+            </DataPropertyAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#maxPatients"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Variable IRI="urn:swrl:var#max"/>
+            </DataPropertyAtom>
+            <BuiltInAtom abbreviatedIRI="swrlb:greaterThanOrEqual">
+                <Variable IRI="urn:swrl:var#current"/>
+                <Variable IRI="urn:swrl:var#max"/>
+            </BuiltInAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#OverworkedDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 14: Overloaded Department Detection -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Department is overloaded if current load exceeds max capacity</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R14_OverloadedDepartment</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Department"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#currentPatientLoad"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+                <Variable IRI="urn:swrl:var#current"/>
+            </DataPropertyAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#maxCapacity"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+                <Variable IRI="urn:swrl:var#max"/>
+            </DataPropertyAtom>
+            <BuiltInAtom abbreviatedIRI="swrlb:greaterThanOrEqual">
+                <Variable IRI="urn:swrl:var#current"/>
+                <Variable IRI="urn:swrl:var#max"/>
+            </BuiltInAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#OverloadedDepartment"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 15: Room Occupied Status -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Room is occupied if isOccupied = true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R15_OccupiedRoom</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Room"/>
+                <Variable IRI="urn:swrl:var#r"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#isOccupied"/>
+                <Variable IRI="urn:swrl:var#r"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+            </DataPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#OccupiedRoom"/>
+                <Variable IRI="urn:swrl:var#r"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 16: Room Available Status -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Room is available if isOccupied = false</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R16_AvailableRoom</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Room"/>
+                <Variable IRI="urn:swrl:var#r"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#isOccupied"/>
+                <Variable IRI="urn:swrl:var#r"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+            </DataPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#AvailableRoom"/>
+                <Variable IRI="urn:swrl:var#r"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 17: PRIORITY - Assign Senior Doctor to Critical/High Emergency -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>PRIORITY: Assign senior eligible doctor to critical/high priority patients</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R17_PrioritySeniorAssignment</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEmergency"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#CriticalEmergency"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class IRI="#EligibleDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class IRI="#SeniorDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#assignedTo"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ObjectPropertyAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 18: PREFERENCE - Assign Doctor from Same Department -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>PREFERENCE: Prefer doctors from patient's department</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R18_SameDepartmentPreference</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#belongsToDepartment"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#EligibleDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#worksIn"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Variable IRI="urn:swrl:var#dept"/>
+            </ObjectPropertyAtom>
+        </Body>
+        <Head>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#assignedTo"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ObjectPropertyAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 19: General Doctor Assignment (Fallback) -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Fallback: Assign any eligible doctor if no priority match</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R19_GeneralDoctorAssignment</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#hasEmergency"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#e"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#EligibleDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#assignedTo"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ObjectPropertyAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 20: Mark Patient as Assigned -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Mark patient as assigned when they have a doctor</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R20_AssignedPatient</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Patient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#assignedTo"/>
+                <Variable IRI="urn:swrl:var#p"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ObjectPropertyAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#AssignedPatient"/>
+                <Variable IRI="urn:swrl:var#p"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 21: Senior Doctor Classification by Experience -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Classify doctor as senior if experience >= 10 years</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R21_SeniorDoctorByExperience</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Doctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#experienceYears"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Variable IRI="urn:swrl:var#exp"/>
+            </DataPropertyAtom>
+            <BuiltInAtom abbreviatedIRI="swrlb:greaterThanOrEqual">
+                <Variable IRI="urn:swrl:var#exp"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">10</Literal>
+            </BuiltInAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#SeniorDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+    <!-- Rule 22: Junior Doctor Classification by Experience -->
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>Classify doctor as junior if experience &lt; 10 years</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>R22_JuniorDoctorByExperience</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class IRI="#Doctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+            <DataPropertyAtom>
+                <DataProperty IRI="#experienceYears"/>
+                <Variable IRI="urn:swrl:var#d"/>
+                <Variable IRI="urn:swrl:var#exp"/>
+            </DataPropertyAtom>
+            <BuiltInAtom abbreviatedIRI="swrlb:lessThan">
+                <Variable IRI="urn:swrl:var#exp"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">10</Literal>
+            </BuiltInAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <Class IRI="#JuniorDoctor"/>
+                <Variable IRI="urn:swrl:var#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+    
+</Ontology>

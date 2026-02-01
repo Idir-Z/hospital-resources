@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Admit Patient - Hospital Resource Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Patient Admission Form</h2>
+    
+    {% if error %}
+    <div class="alert alert-critical">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+    
+    <form method="POST" action="/admit-patient">
+        <div class="form-group">
+            <label for="patient_id">Patient ID *</label>
+            <input type="text" id="patient_id" name="patient_id" required 
+                   placeholder="e.g., PAT001">
+        </div>
+        
+        <div class="form-group">
+            <label for="patient_name">Patient Name *</label>
+            <input type="text" id="patient_name" name="patient_name" required 
+                   placeholder="e.g., John Doe">
+        </div>
+        
+        <div class="form-group">
+            <label for="age">Age *</label>
+            <input type="number" id="age" name="age" required min="0" max="150" 
+                   placeholder="e.g., 45">
+        </div>
+        
+        <div class="form-group">
+            <label for="emergency_type">Emergency Type *</label>
+            <select id="emergency_type" name="emergency_type" required>
+                <option value="">-- Select Emergency Type --</option>
+                <option value="Cardiac">Cardiac Emergency</option>
+                <option value="Neurological">Neurological Emergency</option>
+                <option value="Surgical">Surgical Emergency</option>
+                <option value="General">General Emergency</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="emergency_level">Emergency Level (1-5) *</label>
+            <select id="emergency_level" name="emergency_level" required>
+                <option value="">-- Select Severity --</option>
+                <option value="5">Level 5 - Critical (Life-threatening)</option>
+                <option value="4">Level 4 - High (Urgent)</option>
+                <option value="3">Level 3 - Moderate</option>
+                <option value="2">Level 2 - Low</option>
+                <option value="1">Level 1 - Minor</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="department">Preferred Department (Optional)</label>
+            <select id="department" name="department">
+                <option value="">-- Select Department --</option>
+                {% for dept in departments %}
+                <option value="{{ dept }}">{{ dept }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Submit & Assign Doctor</button>
+            <a href="/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>ℹ️ Admission Information</h2>
+    <p><strong>Emergency Level Guide:</strong></p>
+    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+        <li><strong>Level 5 (Critical):</strong> Life-threatening condition requiring immediate senior doctor intervention</li>
+        <li><strong>Level 4 (High):</strong> Urgent condition requiring prompt specialized care</li>
+        <li><strong>Level 3 (Moderate):</strong> Serious but stable condition</li>
+        <li><strong>Level 2 (Low):</strong> Non-urgent condition requiring medical attention</li>
+        <li><strong>Level 1 (Minor):</strong> Minor condition with low priority</li>
+    </ul>
+    
+    <p style="margin-top: 1.5rem;"><strong>Doctor Assignment Rules:</strong></p>
+    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+        <li>Critical/High emergencies (Level 4-5) will be assigned to <strong>senior doctors</strong> with 10+ years experience</li>
+        <li>System will prioritize doctors from the patient's <strong>preferred department</strong></li>
+        <li>Only doctors with matching <strong>specialization</strong> and <strong>required equipment</strong> will be considered</li>
+        <li>Overworked doctors (at capacity) will not be assigned</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Search Doctors - Hospital Resource Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Search for Eligible Doctors</h2>
+    
+    <form method="POST" action="/search-doctors">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+            <div class="form-group">
+                <label for="specialization">Specialization</label>
+                <select id="specialization" name="specialization">
+                    <option value="All">All Specializations</option>
+                    <option value="Cardiologist">Cardiologist</option>
+                    <option value="Neurologist">Neurologist</option>
+                    <option value="Surgeon">Surgeon</option>
+                    <option value="GeneralPractitioner">General Practitioner</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" name="department">
+                    <option value="All">All Departments</option>
+                    {% for dept in departments %}
+                    <option value="{{ dept }}">{{ dept }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="only_available" name="only_available">
+                    <label for="only_available" style="margin-bottom: 0;">Only Available</label>
+                </div>
+                <div class="checkbox-group" style="margin-top: 0.5rem;">
+                    <input type="checkbox" id="only_senior" name="only_senior">
+                    <label for="only_senior" style="margin-bottom: 0;">Only Senior (10+ years)</label>
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">🔍 Search</button>
+    </form>
+</div>
+
+{% if doctors %}
+<div class="card">
+    <h2>Search Results ({{ doctors|length }} doctors found)</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Department</th>
+                <th>Experience</th>
+                <th>Patient Load</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td><strong>{{ doctor.doctorName[0] if doctor.doctorName else doctor.name }}</strong></td>
+                <td><span class="badge badge-info">{{ doctor.__class__.__name__ }}</span></td>
+                <td>
+                    {% if doctor.worksIn %}
+                        {{ doctor.worksIn[0].departmentName[0] if doctor.worksIn[0].departmentName else doctor.worksIn[0].name }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>
+                    {{ doctor.experienceYears[0] if doctor.experienceYears else 'N/A' }} years
+                    {% if doctor.experienceYears and doctor.experienceYears[0] >= 10 %}
+                        <span class="badge badge-success">Senior</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {{ doctor.currentPatients[0] if doctor.currentPatients else 0 }} / 
+                    {{ doctor.maxPatients[0] if doctor.maxPatients else 'N/A' }}
+                    
+                    {% if doctor.currentPatients and doctor.maxPatients %}
+                        {% set util = (doctor.currentPatients[0] / doctor.maxPatients[0] * 100) %}
+                        {% if util >= 100 %}
+                            <span class="badge badge-danger">Full</span>
+                        {% elif util >= 75 %}
+                            <span class="badge badge-warning">Busy</span>
+                        {% else %}
+                            <span class="badge badge-success">Available</span>
+                        {% endif %}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if doctor.isAvailable and doctor.isAvailable[0] and doctor.isOnDuty and doctor.isOnDuty[0] %}
+                        <span class="badge badge-success">✓ On Duty</span>
+                    {% elif doctor.isOnDuty and doctor.isOnDuty[0] %}
+                        <span class="badge badge-warning">Busy</span>
+                    {% else %}
+                        <span class="badge badge-danger">Off Duty</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

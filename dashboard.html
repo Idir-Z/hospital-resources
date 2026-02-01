@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Hospital Resource Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Hospital Overview</h2>
+    
+    <div class="stats-grid">
+        <div class="stat-card info">
+            <div class="stat-label">Total Patients</div>
+            <div class="stat-number">{{ stats.total_patients }}</div>
+        </div>
+        
+        <div class="stat-card success">
+            <div class="stat-label">Assigned Patients</div>
+            <div class="stat-number">{{ stats.assigned_patients }}</div>
+        </div>
+        
+        <div class="stat-card {% if stats.available_doctors > 0 %}success{% else %}warning{% endif %}">
+            <div class="stat-label">Available Doctors</div>
+            <div class="stat-number">{{ stats.available_doctors }}/{{ stats.total_doctors }}</div>
+        </div>
+        
+        <div class="stat-card {% if stats.overworked_doctors > 0 %}warning{% else %}success{% endif %}">
+            <div class="stat-label">Overworked Doctors</div>
+            <div class="stat-number">{{ stats.overworked_doctors }}</div>
+        </div>
+        
+        <div class="stat-card {% if stats.overloaded_departments > 0 %}warning{% else %}success{% endif %}">
+            <div class="stat-label">Departments</div>
+            <div class="stat-number">{{ stats.total_departments - stats.overloaded_departments }}/{{ stats.total_departments }}</div>
+            <div class="stat-label" style="font-size: 0.8rem; margin-top: 0.5rem;">Operational</div>
+        </div>
+        
+        <div class="stat-card {% if stats.total_alerts > 0 %}warning{% else %}success{% endif %}">
+            <div class="stat-label">Active Alerts</div>
+            <div class="stat-number">{{ stats.total_alerts }}</div>
+        </div>
+    </div>
+</div>
+
+{% if alerts %}
+<div class="card">
+    <h2>⚠️ Active Alerts</h2>
+    {% for alert in alerts[:5] %}
+    <div class="alert alert-{{ 'critical' if alert.severity == 'Critical' else 'high' }}">
+        <strong>{{ alert.type }}</strong>: {{ alert.message }}
+        <div style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8;">{{ alert.timestamp }}</div>
+    </div>
+    {% endfor %}
+    
+    {% if alerts|length > 5 %}
+    <p style="margin-top: 1rem;">
+        <a href="/alerts" class="btn btn-primary">View All {{ alerts|length }} Alerts</a>
+    </p>
+    {% endif %}
+</div>
+{% else %}
+<div class="card">
+    <div class="alert alert-success">
+        <strong>✓ All Systems Operational</strong> - No alerts at this time.
+    </div>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>Quick Actions</h2>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/admit-patient" class="btn btn-primary">+ Admit New Patient</a>
+        <a href="/search-doctors" class="btn btn-secondary">🔍 Search Doctors</a>
+        <a href="/status" class="btn btn-secondary">📊 View Full Status</a>
+        <a href="/reports" class="btn btn-secondary">📄 Generate Report</a>
+    </div>
+</div>
+{% endblock %}

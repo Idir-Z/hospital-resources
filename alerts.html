@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts - Hospital Resource Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>⚠️ Active Alerts ({{ alerts|length }})</h2>
+    
+    {% if alerts %}
+        <p>System has detected the following issues requiring attention:</p>
+        
+        <div style="margin-top: 1.5rem;">
+            {% for alert in alerts %}
+            <div class="alert alert-{{ 'critical' if alert.severity == 'Critical' else 'high' }}">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <span class="badge badge-{% if alert.severity == 'Critical' %}danger{% else %}warning{% endif %}">
+                                {{ alert.severity }}
+                            </span>
+                            <strong>{{ alert.type }}</strong>
+                        </div>
+                        <p style="margin: 0.5rem 0;">{{ alert.message }}</p>
+                        <small style="opacity: 0.7;">{{ alert.timestamp }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 6px;">
+            <h3 style="margin-bottom: 1rem;">Alert Summary by Type</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                {% set alert_types = {} %}
+                {% for alert in alerts %}
+                    {% if alert.type not in alert_types %}
+                        {% set _ = alert_types.update({alert.type: 0}) %}
+                    {% endif %}
+                    {% set _ = alert_types.update({alert.type: alert_types[alert.type] + 1}) %}
+                {% endfor %}
+                
+                {% for alert_type, count in alert_types.items() %}
+                <div style="background: white; padding: 1rem; border-radius: 6px;">
+                    <div style="font-size: 0.9rem; color: #6c757d;">{{ alert_type }}</div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: #667eea;">{{ count }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div style="margin-top: 2rem;">
+            <h3 style="margin-bottom: 1rem;">Recommended Actions</h3>
+            <ul style="line-height: 2; margin-left: 1.5rem;">
+                {% if 'Doctor Overload' in alert_types %}
+                <li><strong>Doctor Overload:</strong> Consider redistributing patients or calling in additional staff</li>
+                {% endif %}
+                {% if 'Department Overload' in alert_types %}
+                <li><strong>Department Overload:</strong> Redirect new admissions to alternate departments or discharge stable patients</li>
+                {% endif %}
+                {% if 'Equipment Shortage' in alert_types %}
+                <li><strong>Equipment Shortage:</strong> Reschedule non-urgent procedures or arrange equipment transfer from other departments</li>
+                {% endif %}
+                {% if 'Room Shortage' in alert_types %}
+                <li><strong>Room Shortage:</strong> Expedite discharges or setup temporary beds in available spaces</li>
+                {% endif %}
+            </ul>
+        </div>
+    {% else %}
+        <div class="alert alert-success">
+            <h3 style="margin-bottom: 0.5rem;">✓ All Systems Operational</h3>
+            <p>No alerts at this time. The hospital is operating within normal parameters.</p>
+        </div>
+        
+        <div style="margin-top: 1.5rem; padding: 1.5rem; background: #f8f9fa; border-radius: 6px;">
+            <h3 style="margin-bottom: 1rem;">System Monitoring</h3>
+            <p>The ontology-based alert system continuously monitors:</p>
+            <ul style="line-height: 2; margin-left: 1.5rem;">
+                <li>Doctor workload and patient capacity</li>
+                <li>Department patient loads and bed availability</li>
+                <li>Medical equipment availability and operational status</li>
+                <li>Room occupancy and availability</li>
+            </ul>
+        </div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Alert Configuration</h2>
+    <p>Current alert thresholds:</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Alert Type</th>
+                <th>Trigger Condition</th>
+                <th>Severity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Doctor Overload</strong></td>
+                <td>Current patients ≥ Maximum capacity</td>
+                <td><span class="badge badge-warning">High</span></td>
+            </tr>
+            <tr>
+                <td><strong>Department Overload</strong></td>
+                <td>Current patient load ≥ Maximum capacity</td>
+                <td><span class="badge badge-danger">Critical</span></td>
+            </tr>
+            <tr>
+                <td><strong>Equipment Shortage</strong></td>
+                <td>Available equipment = 0</td>
+                <td><span class="badge badge-warning">High</span></td>
+            </tr>
+            <tr>
+                <td><strong>Room Shortage</strong></td>
+                <td>Available beds = 0</td>
+                <td><span class="badge badge-danger">Critical</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

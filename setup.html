@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Setup - Hospital Resource Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Setup Hospital Ontology</h2>
+    
+    {% if error %}
+    <div class="alert alert-critical">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+    
+    <p>To begin using the Hospital Resource Management System, please load your OWL ontology file.</p>
+    
+    <form method="POST" action="/setup">
+        <div class="form-group">
+            <label for="filepath">Ontology File Path</label>
+            <input type="text" id="filepath" name="filepath" required 
+                   placeholder="/path/to/enhanced_hospital_ontology.owl"
+                   value="/home/claude/hospital_ontology_project/enhanced_hospital_ontology.owl">
+            <small style="display: block; margin-top: 0.5rem; color: #6c757d;">
+                Enter the full path to your OWL ontology file
+            </small>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Load Ontology</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>ℹ️ System Requirements</h2>
+    <ul style="line-height: 2; margin-left: 1.5rem;">
+        <li>Python 3.8 or higher</li>
+        <li>Owlready2 library for ontology management</li>
+        <li>Flask web framework</li>
+        <li>Valid OWL ontology file with hospital resource management schema</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>📚 Quick Start Guide</h2>
+    <ol style="line-height: 2; margin-left: 1.5rem;">
+        <li>Install required dependencies:
+            <pre style="background: #f8f9fa; padding: 1rem; border-radius: 6px; margin: 0.5rem 0;">pip install flask owlready2</pre>
+        </li>
+        <li>Load your ontology file using the form above</li>
+        <li>The system will automatically initialize with your ontology data</li>
+        <li>Begin admitting patients and using the system features</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>✨ Features Available After Setup</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+            <h3 style="color: #667eea;">📊 Dashboard</h3>
+            <p>Real-time hospital statistics and alerts</p>
+        </div>
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+            <h3 style="color: #667eea;">👥 Patient Admission</h3>
+            <p>Admit patients with automatic doctor assignment</p>
+        </div>
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+            <h3 style="color: #667eea;">🔍 Doctor Search</h3>
+            <p>Find eligible doctors by criteria</p>
+        </div>
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+            <h3 style="color: #667eea;">📈 Status Monitoring</h3>
+            <p>Track departments, doctors, and equipment</p>
+        </div>
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+            <h3 style="color: #667eea;">📄 Reports</h3>
+            <p>Generate comprehensive reports</p>
+        </div>
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+            <h3 style="color: #667eea;">⚠️ Alerts</h3>
+            <p>Automatic overload detection</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

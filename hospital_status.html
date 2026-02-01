@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Hospital Status - Hospital Resource Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Department Status</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Current Load</th>
+                <th>Capacity</th>
+                <th>Utilization</th>
+                <th>Available Beds</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dept in stats.departments %}
+            <tr>
+                <td><strong>{{ dept.name }}</strong></td>
+                <td>{{ dept.current_load }}</td>
+                <td>{{ dept.max_capacity }}</td>
+                <td>
+                    {% if dept.max_capacity > 0 %}
+                        {% set util = (dept.current_load / dept.max_capacity * 100) %}
+                        {{ "%.1f"|format(util) }}%
+                        {% if util >= 100 %}
+                            <span class="badge badge-danger">Critical</span>
+                        {% elif util >= 80 %}
+                            <span class="badge badge-warning">High</span>
+                        {% else %}
+                            <span class="badge badge-success">Normal</span>
+                        {% endif %}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>{{ dept.available_beds }}</td>
+                <td>
+                    {% if dept.is_overloaded %}
+                        <span class="badge badge-danger">⚠️ Overloaded</span>
+                    {% else %}
+                        <span class="badge badge-success">✓ Operational</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Doctor Availability</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Department</th>
+                <th>Current Patients</th>
+                <th>Max Capacity</th>
+                <th>On Duty</th>
+                <th>Available</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in stats.doctors %}
+            <tr>
+                <td><strong>{{ doctor.name }}</strong></td>
+                <td><span class="badge badge-info">{{ doctor.specialization }}</span></td>
+                <td>{{ doctor.department }}</td>
+                <td>{{ doctor.current_patients }}</td>
+                <td>{{ doctor.max_patients }}</td>
+                <td>
+                    {% if doctor.is_on_duty %}
+                        <span class="badge badge-success">✓ Yes</span>
+                    {% else %}
+                        <span class="badge badge-danger">✗ No</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if doctor.is_available and doctor.is_on_duty %}
+                        <span class="badge badge-success">✓ Available</span>
+                    {% elif doctor.current_patients >= doctor.max_patients %}
+                        <span class="badge badge-danger">Full</span>
+                    {% elif doctor.is_on_duty %}
+                        <span class="badge badge-warning">Busy</span>
+                    {% else %}
+                        <span class="badge badge-danger">Off Duty</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Equipment Status</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Equipment Name</th>
+                <th>Type</th>
+                <th>Available</th>
+                <th>Total</th>
+                <th>In Use</th>
+                <th>Utilization</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for equip in stats.equipment %}
+            <tr>
+                <td><strong>{{ equip.name }}</strong></td>
+                <td><span class="badge badge-info">{{ equip.type }}</span></td>
+                <td>{{ equip.available }}</td>
+                <td>{{ equip.total }}</td>
+                <td>{{ equip.total - equip.available }}</td>
+                <td>
+                    {% if equip.total > 0 %}
+                        {% set util = ((equip.total - equip.available) / equip.total * 100) %}
+                        {{ "%.1f"|format(util) }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+                </td>
+                <td>
+                    {% if equip.available == 0 %}
+                        <span class="badge badge-danger">⚠️ Unavailable</span>
+                    {% elif equip.is_operational %}
+                        <span class="badge badge-success">✓ Operational</span>
+                    {% else %}
+                        <span class="badge badge-warning">Maintenance</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Room Status</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Room Number</th>
+                <th>Type</th>
+                <th>Bed Capacity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in stats.rooms %}
+            <tr>
+                <td><strong>{{ room.number }}</strong></td>
+                <td><span class="badge badge-info">{{ room.type }}</span></td>
+                <td>{{ room.capacity }}</td>
+                <td>
+                    {% if room.is_occupied %}
+                        <span class="badge badge-warning">Occupied</span>
+                    {% else %}
+                        <span class="badge badge-success">Available</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

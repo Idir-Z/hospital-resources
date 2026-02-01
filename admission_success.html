@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Admitted Successfully{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="alert alert-success">
+        <h2 style="margin-bottom: 1rem;">✓ Patient Admitted Successfully</h2>
+        <p>Patient has been admitted and processed through the ontology-based assignment system.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Patient Information</h2>
+    <table>
+        <tr>
+            <th style="width: 30%;">Field</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td><strong>Patient ID</strong></td>
+            <td>{{ patient.patientID[0] if patient.patientID else patient.name }}</td>
+        </tr>
+        <tr>
+            <td><strong>Patient Name</strong></td>
+            <td>{{ patient.patientName[0] if patient.patientName else 'N/A' }}</td>
+        </tr>
+        <tr>
+            <td><strong>Age</strong></td>
+            <td>{{ patient.age[0] if patient.age else 'N/A' }} years</td>
+        </tr>
+        <tr>
+            <td><strong>Admission Time</strong></td>
+            <td>{{ patient.admissionTime[0] if patient.admissionTime else 'N/A' }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Emergency Details</h2>
+    <table>
+        <tr>
+            <th style="width: 30%;">Field</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td><strong>Emergency Type</strong></td>
+            <td>
+                <span class="badge badge-warning">{{ emergency.emergencyType[0] if emergency.emergencyType else emergency.__class__.__name__ }}</span>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Emergency Level</strong></td>
+            <td>
+                {% set level = emergency.emergencyLevel[0] if emergency.emergencyLevel else 0 %}
+                {% if level == 5 %}
+                    <span class="badge badge-danger">Level 5 - Critical</span>
+                {% elif level == 4 %}
+                    <span class="badge badge-warning">Level 4 - High</span>
+                {% elif level == 3 %}
+                    <span class="badge badge-info">Level 3 - Moderate</span>
+                {% elif level == 2 %}
+                    <span class="badge badge-success">Level 2 - Low</span>
+                {% else %}
+                    <span class="badge badge-success">Level 1 - Minor</span>
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Classification</strong></td>
+            <td>{{ emergency.__class__.__name__.replace('Emergency', ' Emergency') }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Doctor Assignment</h2>
+    {% if assigned_doctor %}
+    <div class="alert alert-success">
+        <h3 style="margin-bottom: 0.5rem;">✓ Doctor Assigned</h3>
+        <p>An eligible doctor has been automatically assigned based on ontology rules.</p>
+    </div>
+    
+    <table>
+        <tr>
+            <th style="width: 30%;">Field</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td><strong>Doctor Name</strong></td>
+            <td>{{ assigned_doctor.doctorName[0] if assigned_doctor.doctorName else assigned_doctor.name }}</td>
+        </tr>
+        <tr>
+            <td><strong>Specialization</strong></td>
+            <td><span class="badge badge-info">{{ assigned_doctor.__class__.__name__ }}</span></td>
+        </tr>
+        <tr>
+            <td><strong>Experience Level</strong></td>
+            <td>
+                {% if assigned_doctor.experienceYears %}
+                    {{ assigned_doctor.experienceYears[0] }} years
+                    {% if assigned_doctor.experienceYears[0] >= 10 %}
+                        <span class="badge badge-success">Senior Doctor</span>
+                    {% else %}
+                        <span class="badge badge-info">Junior Doctor</span>
+                    {% endif %}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Current Patient Load</strong></td>
+            <td>
+                {{ assigned_doctor.currentPatients[0] if assigned_doctor.currentPatients else 0 }} / 
+                {{ assigned_doctor.maxPatients[0] if assigned_doctor.maxPatients else 'N/A' }}
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Department</strong></td>
+            <td>
+                {% if assigned_doctor.worksIn %}
+                    {{ assigned_doctor.worksIn[0].departmentName[0] if assigned_doctor.worksIn[0].departmentName else assigned_doctor.worksIn[0].name }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+    {% else %}
+    <div class="alert alert-critical">
+        <h3 style="margin-bottom: 0.5rem;">⚠️ No Doctor Assigned</h3>
+        <p><strong>Possible Reasons:</strong></p>
+        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+            <li>No eligible doctors available with matching specialization</li>
+            <li>All matching doctors are overworked (at capacity)</li>
+            <li>Required medical equipment not available</li>
+            <li>No doctors on duty in matching department</li>
+        </ul>
+        <p style="margin-top: 1rem;"><strong>Action Required:</strong> Manual assignment needed by hospital administrator.</p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Next Steps</h2>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/admit-patient" class="btn btn-primary">Admit Another Patient</a>
+        <a href="/" class="btn btn-secondary">Return to Dashboard</a>
+        <a href="/status" class="btn btn-secondary">View Hospital Status</a>
+        <a href="/reports" class="btn btn-secondary">Generate Report</a>
+    </div>
+</div>
+{% endblock %}
